@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>在线简历制作系统</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="app-container">
+        <header class="app-header">
+            <h1>📄 在线简历制作系统</h1>
+            <div class="header-actions">
+                <select id="resumeSelector">
+                    <option value="">-- 选择简历 --</option>
+                </select>
+                <button id="newResumeBtn" class="btn btn-primary">新建简历</button>
+                <button id="saveBtn" class="btn btn-success">保存</button>
+                <button id="exportBtn" class="btn btn-info">导出PDF</button>
+                <button id="jobsBtn" class="btn btn-warning">职位收藏</button>
+                <button id="appsBtn" class="btn btn-secondary">投递记录</button>
+            </div>
+        </header>
+
+        <div class="main-content">
+            <div class="editor-panel">
+                <div class="editor-tabs">
+                    <button class="tab-btn active" data-tab="personal">个人信息</button>
+                    <button class="tab-btn" data-tab="experience">工作经历</button>
+                    <button class="tab-btn" data-tab="education">教育背景</button>
+                    <button class="tab-btn" data-tab="skills">技能</button>
+                    <button class="tab-btn" data-tab="projects">项目经历</button>
+                    <button class="tab-btn" data-tab="summary">自我评价</button>
+                    <button class="tab-btn" data-tab="template">模板选择</button>
+                    <button class="tab-btn" data-tab="versions">版本历史</button>
+                </div>
+
+                <div class="tab-content">
+                    <div id="personal-tab" class="tab-pane active">
+                        <div class="form-group">
+                            <label>简历名称</label>
+                            <input type="text" id="resumeName" placeholder="给这份简历起个名字">
+                        </div>
+                        <div class="form-group">
+                            <label>姓名</label>
+                            <input type="text" id="name" placeholder="您的姓名">
+                        </div>
+                        <div class="form-group">
+                            <label>电话</label>
+                            <input type="tel" id="phone" placeholder="联系电话">
+                        </div>
+                        <div class="form-group">
+                            <label>邮箱</label>
+                            <input type="email" id="email" placeholder="电子邮箱">
+                        </div>
+                        <div class="form-group">
+                            <label>求职意向</label>
+                            <input type="text" id="jobObjective" placeholder="期望职位">
+                        </div>
+                        <div class="form-group">
+                            <label>所在城市</label>
+                            <input type="text" id="city" placeholder="所在城市">
+                        </div>
+                    </div>
+
+                    <div id="experience-tab" class="tab-pane">
+                        <div id="experienceList"></div>
+                        <button id="addExperienceBtn" class="btn btn-primary btn-block">+ 添加工作经历</button>
+                    </div>
+
+                    <div id="education-tab" class="tab-pane">
+                        <div id="educationList"></div>
+                        <button id="addEducationBtn" class="btn btn-primary btn-block">+ 添加教育经历</button>
+                    </div>
+
+                    <div id="skills-tab" class="tab-pane">
+                        <div class="form-group">
+                            <label>技能列表（每行一个）</label>
+                            <textarea id="skills" rows="8" placeholder="JavaScript&#10;Python&#10;React&#10;..."></textarea>
+                        </div>
+                    </div>
+
+                    <div id="projects-tab" class="tab-pane">
+                        <div id="projectsList"></div>
+                        <button id="addProjectBtn" class="btn btn-primary btn-block">+ 添加项目经历</button>
+                    </div>
+
+                    <div id="summary-tab" class="tab-pane">
+                        <div class="form-group">
+                            <label>自我评价</label>
+                            <textarea id="summary" rows="12" placeholder="请输入您的自我评价..."></textarea>
+                        </div>
+                    </div>
+
+                    <div id="template-tab" class="tab-pane">
+                        <div class="template-selector">
+                            <div class="template-option active" data-template="modern">
+                                <div class="template-preview modern-preview"></div>
+                                <span>现代简约</span>
+                            </div>
+                            <div class="template-option" data-template="classic">
+                                <div class="template-preview classic-preview"></div>
+                                <span>经典传统</span>
+                            </div>
+                            <div class="template-option" data-template="creative">
+                                <div class="template-preview creative-preview"></div>
+                                <span>创意个性</span>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div id="versions-tab" class="tab-pane">
+                        <div id="versionsList">
+                            <p class="text-muted">暂无版本记录，请先保存简历</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="preview-panel">
+                <div class="preview-header">
+                    <span>简历预览</span>
+                </div>
+                <iframe id="previewFrame" class="preview-frame"></iframe>
+            </div>
+        </div>
+    </div>
+
+    <div id="jobsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>职位收藏</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>职位名称</label>
+                    <input type="text" id="jobTitle" placeholder="例如：前端开发工程师">
+                </div>
+                <div class="form-group">
+                    <label>公司名称</label>
+                    <input type="text" id="jobCompany" placeholder="公司名称">
+                </div>
+                <div class="form-group">
+                    <label>职位链接</label>
+                    <input type="text" id="jobUrl" placeholder="职位链接（可选）">
+                </div>
+                <div class="form-group">
+                    <label>职位描述（JD）</label>
+                    <textarea id="jobJd" rows="6" placeholder="粘贴职位描述..."></textarea>
+                </div>
+                <button id="addJobBtn" class="btn btn-primary btn-block">收藏职位</button>
+                <div id="jobsList" class="jobs-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <div id="appsModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>投递记录</h3>
+                <span class="close">&times;</span>
+            </div>
+            <div class="modal-body">
+                <div class="form-group">
+                    <label>选择职位</label>
+                    <select id="appJobSelect">
+                        <option value="">-- 选择职位 --</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>投递状态</label>
+                    <select id="appStatus">
+                        <option value="已投递">已投递</option>
+                        <option value="待面试">待面试</option>
+                        <option value="面试中">面试中</option>
+                        <option value="已录用">已录用</option>
+                        <option value="已拒绝">已拒绝</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>备注</label>
+                    <textarea id="appNotes" rows="3" placeholder="投递备注..."></textarea>
+                </div>
+                <button id="addAppBtn" class="btn btn-primary btn-block">添加投递记录</button>
+                <div id="appsList" class="apps-list"></div>
+            </div>
+        </div>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>
